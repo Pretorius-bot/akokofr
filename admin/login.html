@@ -52,9 +52,6 @@
             const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value.trim();
             
-            // For first-time setup, use these default credentials:
-            // username: admin
-            // password: admin123
             
             fetch('/admin/login', {
                 method: 'POST',
@@ -66,6 +63,7 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
+                    sessionStorage.setItem('token', data.token);
                     window.location.href = '/admin/dashboard.html';
                 } else {
                     document.getElementById('errorMessage').style.display = 'block';
