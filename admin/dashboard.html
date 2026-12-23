@@ -234,6 +234,11 @@
         #updateEnrollmentBtn:hover {
             background-color: #666;
         }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-top: 16px; }
+        .photo-card { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 8px; text-align: center; }
+        .photo-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+        .photo-caption { margin: 6px 0; font-size: 14px; word-break: break-word; }
+        .photo-upload input[type="text"] { padding: 8px; width: 260px; max-width: 100%; margin: 8px 8px 8px 0; }
     </style>
 </head>
 <body>
@@ -247,6 +252,7 @@
             <button class="tab" data-tab="fees" class="active">School Fees</button>
             <button class="tab" data-tab="staff">Staff & Management</button>
             <button class="tab" data-tab="board">Board Members</button>
+            <button class="tab" data-tab="photos">Home Page Photos</button>
             <button class="tab" data-tab="enrollment">Enrollment Data</button>
             <button class="tab" data-tab="settings">Settings</button>
         </div>
@@ -456,6 +462,21 @@
             </div>
         </div>
 
+        <!-- Home Page Photos Tab -->
+        <div id="photos" class="tab-content">
+            <div class="admin-section">
+                <h2>Home Page Photos</h2>
+                <p>These photos slide across the top of the home page. Up to 24 photos. Large photos are shrunk automatically.</p>
+                <div class="photo-upload">
+                    <input type="file" id="photoInput" accept="image/*" multiple><br>
+                    <input type="text" id="photoCaption" placeholder="Caption (optional)" maxlength="100">
+                    <button type="button" id="photoUploadBtn">Upload photos</button>
+                    <p id="photoStatus" role="status"></p>
+                </div>
+                <div id="photoGrid" class="photo-grid"></div>
+            </div>
+        </div>
+
         <!-- Settings Tab -->
         <div id="settings" class="tab-content">
             <div class="admin-section">
@@ -486,6 +507,7 @@
     <footer>
         <script src="../js/admin-main.js"></script>
         <script src="../js/admin-dashboard.js"></script>
+        <script src="../js/admin-photos.js"></script>
         <script>
         // Function to load current fees into the form
         async function loadCurrentFees() {
