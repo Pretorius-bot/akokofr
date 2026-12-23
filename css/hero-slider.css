@@ -1,0 +1,24 @@
+/* Landing page photo slideshow */
+.hero-slides { position: absolute; inset: 0; overflow: hidden; z-index: 0; background: #14304a; }
+.hero-slide { position: absolute; inset: 0; will-change: transform; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.hero-banner .hero-image::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.70) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,.10) 100%);
+}
+.hero-banner .overlay-text { top: auto; bottom: 64px; transform: translateX(-50%); }
+.hero-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(0,0,0,.45); color: #fff; font-size: 26px; line-height: 1;
+}
+.hero-btn:hover, .hero-btn:focus-visible { background: rgba(0,0,0,.75); }
+.hero-prev { left: 14px; }
+.hero-next { right: 14px; }
+.hero-dots { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 3; display: flex; justify-content: center; gap: 10px; }
+.hero-dot { width: 11px; height: 11px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
+.hero-dot.active { background: #fff; }
+@media (max-width: 768px) {
+  .hero-banner .overlay-text { bottom: 56px; }
+  .hero-btn { width: 36px; height: 36px; font-size: 22px; }
+}
